@@ -92,18 +92,9 @@ int main(int argCount, char* argVector[]){
     }
 
     for(int i=0; i<height; i++){
-        int* line = malloc(width*sizeof(int));
-        if(line==NULL){
-            fclose(startImage);
-            freeImage(image, i);
-            exit(-1);
-        }
-
         for(int j=0; j<width; j++){
-            fscanf(startImage, "%d", &(line[j]));
+            fscanf(startImage, "%d", &(image[i][j]));
         }
-
-        image[i]=line;
     }
     fclose(startImage);
 
@@ -135,26 +126,6 @@ int main(int argCount, char* argVector[]){
         }
     }
 
-    FILE* outFile = fopen(argVector[2], "w");
-    if(outFile==NULL){
-        for(int j=0; j<height; j++){
-            free(outputImage[j]);
-        }
-        free(outputImage);
-        for(int j=0; j<height; j++){
-            free(image[j]);
-        }
-        free(image);
-        for(int j=0; j<2; j++){
-            free(transfMatrix[j]);
-        }
-        free(transfMatrix);
-        exit(-1);
-    }
-
-    fprintf(outFile, "P2\n");
-    fprintf(outFile, "%d %d\n", width, height);
-    fprintf(outFile, "%d\n", maxGrey);
     for(int i=0; i<height; i++){
         for(int j=0; j<width; j++){
             Point p, q;
@@ -175,10 +146,33 @@ int main(int argCount, char* argVector[]){
             else{
                 outputImage[i][j]=0;
             }
+        }
+    }
 
+    FILE* outFile = fopen(argVector[2], "w");
+    if(outFile==NULL){
+        for(int j=0; j<height; j++){
+            free(outputImage[j]);
+        }
+        free(outputImage);
+        for(int j=0; j<height; j++){
+            free(image[j]);
+        }
+        free(image);
+        for(int j=0; j<2; j++){
+            free(transfMatrix[j]);
+        }
+        free(transfMatrix);
+        exit(-1);
+    }
+    fprintf(outFile, "P2\n");
+    fprintf(outFile, "%d %d\n", width, height);
+    fprintf(outFile, "%d\n", maxGrey);
+    for(int i=0; i<height; i++){
+        for(int j=0; j<width; j++){
             fprintf(outFile, "%d ", outputImage[i][j]);
         }
-        fprintf(outFile,"\n");
+        fprintf(outFile, "\n");
     }
 
     fclose(outFile);

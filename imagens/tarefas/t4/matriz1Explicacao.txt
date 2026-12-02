@@ -1,0 +1,1 @@
+como det(A) para matriz 1 é 0, a imagem ficaria com "tamanho" 0, que é justamente o que o "SINGULAR" evita acontecer
