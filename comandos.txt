@@ -1,0 +1,36 @@
+formato: .\transforma entrada.pgm saida.pgm a11 a12 a21 a22
+tarefas:
+    t1: 
+        rotação: .\transforma ALBUM.pgm rot30.pgm 0.866 -0.5 0.5 0.866
+        escala: .\transforma ALBUM.pgm esc2.pgm 2 0 0 2
+        reflexão: .\transforma ALBUM.pgm refEmY.pgm 1 0 0 -1
+        cisalhamento: .\transforma ALBUM.pgm cisEmX.pgm 1 1.4 0 1
+    t2:
+        rotação: .\transforma ALBUM.pgm rot60.pgm 0 -1 1 0
+        rotação e depois escala: .\transforma rot60.pgm rot60esc2.pgm 2 0 0 2
+        matriz produto rotação e escala: .\transforma ALBUM.pgm rot60esc2-produto.pgm 0 -2 2 0
+
+        escala: .\transforma ALBUM.pgm esc2.pgm 2 0 0 2
+        escala e depois rotação: .\transforma esc2.pgm esc2rot90.pgm 0 -1 1 0
+    t3: 
+        rotação: .\transforma ALBUM.pgm rot30.pgm 0.866 -0.5 0.5 0.866
+        desrotação: .\transforma ALBUM.pgm rot-30.pgm 0.866 0.5 -0.5 0.866
+    t4:
+        matriz 1: .\transforma ALBUM.pgm matriz1.pgm 1 1 0 0 //det 0
+        matriz 2: .\transforma ALBUM.pgm matriz2.pgm 1 0 0 2 //det 2
+        matriz 3: .\transforma ALBUM.pgm matriz3.pgm 1 0 0 -2 //det -2
+testes de sanidade:
+    t1:
+        rotação 1: .\transforma ALBUM.pgm rot90.pgm 0 -1 1 0
+        rotação 2: .\transforma rot90.pgm rot180.pgm 0 -1 1 0
+        rotação 3: .\transforma rot180.pgm rot270.pgm 0 -1 1 0
+        rotação 4: .\transforma rot270.pgm rot360.pgm 0 -1 1 0
+    t2:
+        rotação: .\transforma ALBUM.pgm rot30.pgm 0.866 -0.5 0.5 0.866
+        desrotação: .\transforma ALBUM.pgm rot-30.pgm 0.866 0.5 -0.5 0.866 //como rotaciona em 30 e em -30, volta a original
+        identidade: .\transforma ALBUM.pgm identidade.pgm 1 0 0 1 //igual ao resultado da desrotação
+    t3:
+        testar no código e jogar no relatório:
+            qq rotação: .\transforma ALBUM.pgm rot30.pgm 0.866 -0.5 0.5 0.866
+            qq escala: .\transforma ALBUM.pgm esc2.pgm 2 0 0 2
+            qq reflexão: .\transforma ALBUM.pgm refEmY.pgm 1 0 0 -1
