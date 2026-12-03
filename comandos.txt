@@ -3,18 +3,18 @@ tarefas:
     t1: 
         rotação: .\transforma ALBUM.pgm rot30.pgm 0.866 -0.5 0.5 0.866
         escala: .\transforma ALBUM.pgm esc2.pgm 2 0 0 2
-        reflexão: .\transforma ALBUM.pgm refEmY.pgm 1 0 0 -1
+        reflexão: .\transforma ALBUM.pgm refEmX.pgm 1 0 0 -1
         cisalhamento: .\transforma ALBUM.pgm cisEmX.pgm 1 1.4 0 1
     t2:
-        rotação: .\transforma ALBUM.pgm rot60.pgm 0 -1 1 0
+        rotação: .\transforma ALBUM.pgm rot60.pgm 0.5 -0.866 0.866 0.5
         rotação e depois escala: .\transforma rot60.pgm rot60esc2.pgm 2 0 0 2
-        matriz produto rotação e escala: .\transforma ALBUM.pgm rot60esc2-produto.pgm 0 -2 2 0
+        matriz produto rotação e escala: .\transforma ALBUM.pgm rot60esc2-produto.pgm 1 -1.732 1.732 1
 
         escala: .\transforma ALBUM.pgm esc2.pgm 2 0 0 2
-        escala e depois rotação: .\transforma esc2.pgm esc2rot90.pgm 0 -1 1 0
+        escala e depois rotação: .\transforma esc2.pgm esc2rot60.pgm 0.5 -0.866 0.866 0.5
     t3: 
         rotação: .\transforma ALBUM.pgm rot30.pgm 0.866 -0.5 0.5 0.866
-        desrotação: .\transforma ALBUM.pgm rot-30.pgm 0.866 0.5 -0.5 0.866
+        desrotação: .\transforma rot30.pgm rot-30.pgm 0.866 0.5 -0.5 0.866
     t4:
         matriz 1: .\transforma ALBUM.pgm matriz1.pgm 1 1 0 0 //det 0
         matriz 2: .\transforma ALBUM.pgm matriz2.pgm 1 0 0 2 //det 2
