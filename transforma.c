@@ -105,6 +105,10 @@ int main(int argCount, char* argVector[]){
     int **outputImage = malloc(height*sizeof(int*));
     if(outputImage==NULL){
         freeImage(image, height);
+        for(int j=0; j<2; j++){
+            free(transfMatrix[j]);
+        }
+        free(transfMatrix);
         exit(-1);
     }
     for(int i=0; i<height; i++){
