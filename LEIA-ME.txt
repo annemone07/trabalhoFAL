@@ -1,4 +1,7 @@
 imagem utilizada foi a capa do album ALBUM., criado por D-CELL GAMES para o jogo UNBEATABLE
 
-para rodar o programa, use .\transforma entrada.pgm saida.pgm a11 a12 a21 a22, sendo
-M = {{a11, a12},{a21, a22}} a matriz da operação de transformação da imagem
+considere M = {{a11, a12},{a21, a22}} a matriz da operação de transformação da imagem
+
+para rodar o programa:
+  1. No cmd, use ".\transforma entrada.pgm saida.pgm a11 a12 a21 a22";
+  2. No powershell, use "./transforma entrada.pgm saida.pgm a11 a12 a21 a22" ou ".\transforma entrada.pgm saida.pgm a11 a12 a21 a22"
